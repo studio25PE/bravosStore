@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛍️ Bravos Storefront
 
-## Getting Started
+E-commerce público para tiendas virtuales - Interfaz de cliente para compras online del sistema Bravos.
 
-First, run the development server:
+## 🚀 Stack
+
+- Next.js 16 + React 19 + TypeScript
+- Tailwind CSS v4
+- Framer Motion (animaciones)
+- Zustand (state management)
+- React Hook Form + Zod
+
+## 📋 Instalación
 
 ```bash
+# Instalar dependencias
+npm install
+
+# Configurar environment
+cp .env.example .env.local
+
+# Iniciar desarrollo
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🔧 Variables de Entorno
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8080/api/v1
+NEXT_PUBLIC_APP_NAME=Bravos Store
+NEXT_PUBLIC_STORE_ID=
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📁 Estructura
 
-## Learn More
+```
+src/
+├── app/tienda/          # Rutas públicas del storefront
+│   ├── [storeSlug]/     # Tienda dinámica por slug
+│   │   ├── page.tsx     # Página principal
+│   │   ├── cart/        # Carrito de compras
+│   │   ├── checkout/    # Proceso de checkout
+│   │   └── productos/   # Catálogo de productos
+├── components/          # Componentes reutilizables
+├── context/             # React Context providers
+├── hooks/               # Custom hooks
+└── lib/                 # Utilidades y configuración
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 🎯 Funcionalidades
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Catálogo de productos responsive
+- Carrito de compras persistente
+- Proceso de checkout completo
+- Métodos de pago (Mercado Pago, Culqi, Yape, Plin)
+- Cálculo de envío por zona
+- Tracking de órdenes
+- Temas personalizables por tienda
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🚀 Deploy
 
-## Deploy on Vercel
+```bash
+# Build producción
+npm run build
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Deploy Vercel
+vercel --prod
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📄 Licencia
+
+Propietario - Bravos © 2025
+
+---
+
+**Repositorios relacionados:**
+- Backend API: [bravos_back](https://github.com/tu-usuario/bravos_back)
+- Dashboard: [bravos_front](https://github.com/tu-usuario/bravos_front)
